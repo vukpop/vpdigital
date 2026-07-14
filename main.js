@@ -1,15 +1,31 @@
-// Simple scroll animation for navbar
+// Theme Toggle Logic
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+// Helper to set theme
+const setTheme = (theme) => {
+    if (theme === 'light') {
+        document.documentElement.classList.add('light-mode');
+        localStorage.setItem('theme', 'light');
+    } else {
+        document.documentElement.classList.remove('light-mode');
+        localStorage.setItem('theme', 'dark');
+    }
+};
+
+// Check for click
+themeToggleBtn.addEventListener('click', () => {
+    const isLight = document.documentElement.classList.contains('light-mode');
+    setTheme(isLight ? 'dark' : 'light');
+});
+
+// Scroll class for navbar
 const navbar = document.querySelector('.navbar');
 
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(3, 8, 22, 0.95)';
-        navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
-        navbar.style.padding = '0.5rem 5%';
+        navbar.classList.add('scrolled');
     } else {
-        navbar.style.background = 'rgba(3, 8, 22, 0.85)';
-        navbar.style.boxShadow = 'none';
-        navbar.style.padding = '1rem 5%';
+        navbar.classList.remove('scrolled');
     }
 });
 
@@ -50,7 +66,7 @@ const observer = new IntersectionObserver((entries, observer) => {
 
 // Apply initial state and observe elements
 document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll('.service-card, .stat-box, .about-text').forEach(el => {
+    document.querySelectorAll('.service-card, .portfolio-card, .stat-box, .about-text').forEach(el => {
         el.style.opacity = 0;
         el.style.transform = 'translateY(30px)';
         el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';

@@ -1,0 +1,8 @@
+# Redirect www to non-www (or vice versa — pick one)
+# https://www.vpdigital.rs/* -> https://vpdigital.rs/:splat 301
+
+# Force HTTPS (handled by Netlify automatically, but explicit backup)
+# http://vpdigital.rs/* -> https://vpdigital.rs/:splat 301!
+
+# SPA fallback (in case routing is added later)
+/* /index.html 200
