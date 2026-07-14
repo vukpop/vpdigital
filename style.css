@@ -46,6 +46,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -59,6 +60,24 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* ── Mobile menu overlay ── */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.menu-overlay.active {
+    display: block;
+    opacity: 1;
 }
 
 /* Custom Scrollbar */
@@ -417,6 +436,7 @@ h1, h2, h3 {
     right: -60px;
     filter: blur(30px);
     animation: shapeDrift1 8s ease-in-out infinite alternate;
+    will-change: transform;
 }
 
 .shape-2 {
@@ -427,6 +447,7 @@ h1, h2, h3 {
     left: -30px;
     filter: blur(25px);
     animation: shapeDrift2 10s ease-in-out infinite alternate;
+    will-change: transform;
 }
 
 @keyframes shapeDrift1 {
@@ -467,9 +488,9 @@ h1, h2, h3 {
     box-shadow: var(--shadow-lg), 0 0 30px rgba(99, 102, 241, 0.12);
 }
 
-.card-design { animation: floatCard1 6s ease-in-out infinite; margin-left: 0; }
-.card-seo    { animation: floatCard2 7s ease-in-out infinite; margin-left: 40px; }
-.card-social { animation: floatCard3 5.5s ease-in-out infinite; margin-left: 10px; }
+.card-design { animation: floatCard1 6s ease-in-out infinite; margin-left: 0; will-change: transform; }
+.card-seo    { animation: floatCard2 7s ease-in-out infinite; margin-left: 40px; will-change: transform; }
+.card-social { animation: floatCard3 5.5s ease-in-out infinite; margin-left: 10px; will-change: transform; }
 
 @keyframes floatCard1 {
     0%, 100% { transform: translateY(0px); }
@@ -1089,20 +1110,28 @@ h1, h2, h3 {
         right: -100%;
         top: 0;
         height: 100vh;
-        width: 80%;
+        height: 100dvh; /* dynamic viewport height for mobile browsers */
+        width: min(320px, 85%);
         background: var(--surface-color);
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 2.5rem;
-        transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        gap: 2rem;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
         border-left: 1px solid var(--border-color);
         padding: 2rem;
+        z-index: 1000;
+        overflow-y: auto;
     }
 
     .nav-links.active {
         right: 0;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+        padding: 0.5rem 0;
     }
 
     .mobile-social {
@@ -1120,8 +1149,9 @@ h1, h2, h3 {
         justify-content: center;
         gap: 12px;
         color: var(--primary-color) !important;
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         margin-bottom: 1rem;
+        padding: 0.5rem;
     }
 
     .mobile-social svg {
@@ -1134,10 +1164,22 @@ h1, h2, h3 {
 
     .hamburger.active span:nth-child(2) {
         opacity: 0;
+        transform: scaleX(0);
     }
 
     .hamburger.active span:nth-child(3) {
         transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Portfolio: single column on mobile */
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    /* Services grid */
+    .services-grid {
+        grid-template-columns: 1fr;
     }
 
     .highlight-card {
@@ -1169,18 +1211,99 @@ h1, h2, h3 {
         gap: 1.5rem;
         text-align: center;
     }
+
+    /* Hero graphic: smaller on mobile */
+    .floating-composition {
+        min-height: 280px;
+        gap: 0.9rem;
+    }
+
+    .float-card {
+        padding: 0.9rem 1.1rem;
+    }
+
+    .card-seo {
+        margin-left: 20px;
+    }
+
+    /* Disable blur-heavy backdrop on mobile for perf */
+    .float-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    /* Browser content height */
+    .browser-content {
+        height: 180px;
+    }
+
+    .footer-cta h2 {
+        font-size: 2rem;
+    }
 }
 
 @media (max-width: 480px) {
     .hero h1 {
-        font-size: 2.2rem;
+        font-size: 2rem;
+        letter-spacing: -0.5px;
     }
 
     .hero p {
-        font-size: 1.05rem;
+        font-size: 1rem;
     }
 
     .section-title {
-        font-size: 1.8rem;
+        font-size: 1.7rem;
     }
+
+    .btn-primary,
+    .btn-outline {
+        padding: 0.85rem 1.8rem;
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .service-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .project-info {
+        padding: 1.3rem;
+    }
+
+    .stat-box {
+        padding: 2rem 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+
+    /* Disable floating animations on low-power mobile */
+    @media (prefers-reduced-motion: reduce) {
+        .float-card,
+        .abstract-shape {
+            animation: none;
+        }
+    }
+}
+
+/* ── Scroll Animation Classes (replaces inline JS styles) ── */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
